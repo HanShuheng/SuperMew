@@ -1,37 +1,73 @@
+# ============================================================
+# pyproject.toml —— Python 项目标准配置文件
+# 作用：声明项目元信息、依赖清单、可选依赖组等。
+# 本项目使用 uv 作为包管理器：
+#   - uv sync                ：按本文件安装依赖到 .venv（版本锁定在 uv.lock）
+#   - uv add <包名>          ：添加依赖（会自动更新本文件和 uv.lock）
+#   - uv sync --extra study  ：额外安装 study 可选依赖组
+# ============================================================
+
 [project]
+# 项目名称（发布到 PyPI 时使用的包名）
 name = "SuperMew"
+# 项目版本号，遵循语义化版本（主版本.次版本.修订号）
 version = "0.1.0"
+# 项目描述
 description = "Add your description here"
+# README 文件路径（发布时会作为项目主页说明）
 readme = "README.md"
+# 要求的 Python 最低版本（本项目需要 Python 3.12 及以上）
 requires-python = ">=3.12"
+
+# ------------------------------------------------------------
+# 核心依赖：运行本项目必需的第三方库
+# 格式 "包名>=版本" 表示允许该版本及以上的兼容版本
+# ------------------------------------------------------------
 dependencies = [
-    "rich>=14.2.0",
-    "fastapi>=0.115.0",
-    "uvicorn>=0.30.0",
-    "python-dotenv>=1.0.1",
-    "requests>=2.32.0",
-    "pymilvus>=2.5.0",
-    "python-multipart>=0.0.9",
-    "pydantic>=2.8.0",
-    "langchain>=0.2.14",
-    "langchain-core>=0.2.37",
-    "langchain-community>=0.2.12",
-    "langchain-text-splitters>=0.2.2",
-    "langchain-huggingface>=0.1.0",
-    "langchain-openai>=0.1.22",
-    "sentence-transformers>=3.0.0",
-    "langgraph>=0.2.31",
-    "pypdf>=4.3.1",
-    "docx2txt>=0.8",
-    "unstructured",
-    "openpyxl",
-    "tabulate",
-    "msoffcrypto-tool",
+    # ---- 终端输出美化 ----
+    "rich>=14.2.0",                # 终端彩色输出、进度条、表格美化
+
+    # ---- Web 服务框架 ----
+    "fastapi>=0.115.0",            # 异步 Web 框架，用于构建 RAG 服务 API
+    "uvicorn>=0.30.0",             # ASGI 服务器，用于运行 FastAPI 应用
+    "python-multipart>=0.0.9",     # 处理文件上传（multipart/form-data 表单）
+    "pydantic>=2.8.0",             # 数据校验与模型定义（FastAPI 的底层依赖）
+
+    # ---- 基础工具 ----
+    "python-dotenv>=1.0.1",        # 从 .env 文件加载环境变量（API Key 等配置）
+    "requests>=2.32.0",            # HTTP 客户端，调用外部接口
+
+    # ---- 向量数据库 ----
+    "pymilvus>=2.5.0",             # Milvus 向量数据库的 Python 客户端（向量存储与检索）
+
+    # ---- LangChain 生态：LLM 应用开发框架 ----
+    "langchain>=0.2.14",                   # LangChain 主库（链、Agent 等核心抽象）
+    "langchain-core>=0.2.37",              # 核心基础抽象（Runnable、消息、向量存储接口）
+    "langchain-community>=0.2.12",         # 社区集成（各类第三方加载器、向量库对接）
+    "langchain-text-splitters>=0.2.2",     # 文本切分器（把长文档切成chunk用于向量化）
+    "langchain-huggingface>=0.1.0",        # HuggingFace 集成（本地 Embedding 模型加载）
+    "langchain-openai>=0.1.22",            # OpenAI 兼容接口（调用 LLM 与远程 Embedding）
+    "langgraph>=0.2.31",                   # 基于图的 Agent 编排（多节点工作流/状态机）
+
+    # ---- Embedding 模型 ----
+    "sentence-transformers>=3.0.0",        # 本地运行句向量模型（Embedding / 重排）
+
+    # ---- 文档解析：支持多种格式的知识库文件 ----
+    "pypdf>=4.3.1",                # 解析 PDF 文档
+    "docx2txt>=0.8",               # 解析 Word (.docx) 文档
+    "unstructured",                # 通用文档解析（PDF/HTML/Markdown 等多格式）
+    "openpyxl",                    # 解析 Excel (.xlsx) 表格
+    "tabulate",                    # 表格格式化输出（配合表格类文档解析）
+    "msoffcrypto-tool",            # 解密受密码保护的 Office 文档
 ]
 
+# ------------------------------------------------------------
+# 可选依赖组：默认不安装，按需启用
+# 安装方式：uv sync --extra study
+# ------------------------------------------------------------
 [project.optional-dependencies]
 study = [
-    "langchain-classic>=0.2.0",
-    "chromadb>=0.5.5",
-    "bilibili-api-python>=17.0.0",
+    "langchain-classic>=0.2.0",        # 旧版 LangChain API（学习/对照旧代码用）
+    "chromadb>=0.5.5",                 # 轻量级本地向量数据库（学习/实验用）
+    "bilibili-api-python>=17.0.0",     # B站 API（爬取视频字幕等学习素材）
 ]
