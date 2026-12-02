@@ -1,0 +1,27 @@
+{
+  // VSCode 调试配置：按 F5 一键启动 SuperMew
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "run SuperMew",
+      "type": "debugpy",
+      "request": "launch",
+      // 入口文件：必须用 backend/app.py，不能用 uvicorn backend.app:app
+      // 因为 app.py 里是平级导入 import api
+      "program": "${workspaceFolder}/backend/app.py",
+      "cwd": "${workspaceFolder}",
+      // 用项目的虚拟环境解释器
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "console": "integratedTerminal",
+      "justMyCode": false,
+      // 加载 .env 里的 API Key 等配置
+      "envFile": "${workspaceFolder}/.env",
+      // 模型缓存已下载，必须离线运行，否则会卡在联网检查
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "TRANSFORMERS_OFFLINE": "1",
+        "HF_ENDPOINT": "https://hf-mirror.com"
+      }
+    }
+  ]
+}
