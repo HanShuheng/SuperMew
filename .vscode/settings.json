@@ -1,0 +1,18 @@
+{
+  // 固定 Python 解释器为项目的虚拟环境
+  // 写在配置文件里，避免重启 VSCode 后又被重置成系统 Python
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
+
+  // 让 Pylance 跳过这些目录，不建立索引（这是提速的关键）
+  // .venv 里有几万个依赖文件、volumes 是 Milvus 数据、data 是会话记录
+  // 不排除的话 VSCode 打开项目会卡很久
+  "python.analysis.exclude": [
+    "**/.venv/**",
+    "**/volumes/**",
+    "**/data/**"
+  ],
+
+  // 保持索引开启，Cmd+点击 跳转定义、悬停看类型都依赖它
+  // 设成 false 这些功能就失效了
+  "python.analysis.indexing": true
+}
