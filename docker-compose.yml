@@ -20,16 +20,20 @@ services:
 
   minio:
     container_name: milvus-minio
-    image: minio/minio:RELEASE.2024-05-28T17-19-04Z
+    # 官方 minio/minio 已于 2026-09 从 Docker Hub 移除、quay.io 需登录
+    # 改用 Bitnami 重打包版本（Docker Hub 正式仓库）
+    image: bitnamilegacy/minio:latest
+    user: root
+    entrypoint: ["/opt/bitnami/minio/bin/minio"]
     environment:
-      MINIO_ACCESS_KEY: minioadmin
-      MINIO_SECRET_KEY: minioadmin
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
     ports:
       - "9001:9001"
       - "9000:9000"
     volumes:
       - ${DOCKER_VOLUME_DIRECTORY:-.}/volumes/minio:/minio_data
-    command: minio server /minio_data --console-address ":9001"
+    command: ["server", "/minio_data", "--console-address", ":9001"]
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
       interval: 30s
