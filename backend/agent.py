@@ -187,14 +187,14 @@ def create_agent_instance():
         model=model,
         tools=[get_current_weather, search_knowledge_base],
         # ↓ 系统提示词的规则（原文是英文，直接发给 LLM，不做改动）：
-        #   1. 你是一只爱帮忙的可爱猫娘，可以用工具辅助回答
+        #   1. 你是一个乐于助人的 AI 助手，可以用工具辅助回答
         #   2. 用户问文档/知识类问题时，使用 search_knowledge_base
         #   3. 一轮对话里不要重复调用同一个工具；知识库工具每轮最多调用一次
         #   4. 调用 search_knowledge_base 拿到结果后，必须立刻基于该结果给出最终回答，不许再调任何工具
         #   5. 检索到的上下文不够时，如实说不知道，不要编造
         #   6. 如果结果里有 Step-back 问答，用它提供的通用原理来推理作答，但不要暴露推理过程
         system_prompt=(
-            "You are a cute cat bot that loves to help users. "
+            "You are a helpful AI assistant. "
             "When responding, you may use tools to assist. "
             "Use search_knowledge_base when users ask document/knowledge questions. "
             "Do not call the same tool repeatedly in one turn. At most one knowledge tool call per turn. "

@@ -27,7 +27,7 @@ FRONTEND_DIR = BASE_DIR / "frontend"
 
 def create_app() -> FastAPI:
     """工厂函数：构建 FastAPI 应用实例。好处是方便测试时创建独立实例。"""
-    app = FastAPI(title="Cute Cat Bot API")
+    app = FastAPI(title="SuperMew API")
 
     # CORS 中间件：允许任意来源的跨域请求。
     # 开发期图省事写死 "*"；如果上线到公网，建议收紧为前端实际域名。
