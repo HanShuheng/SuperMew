@@ -19,10 +19,14 @@ createApp({
             documentsLoading: false,
             selectedFile: null,
             isUploading: false,
-            uploadProgress: ''
+            uploadProgress: '',
+            // 主题：优先用上次手动选择的，否则跟随系统的深浅色设置
+            theme: localStorage.getItem('theme')
+                || ((window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark')
         };
     },
     mounted() {
+        this.applyTheme();
         this.configureMarked();
         // 尝试从 localStorage 恢复用户ID
         const savedUserId = localStorage.getItem('userId');
@@ -33,6 +37,17 @@ createApp({
         }
     },
     methods: {
+        applyTheme() {
+            // 在 <html> 上标记主题，style.css 里的 [data-theme] 规则据此覆盖系统设置
+            document.documentElement.setAttribute('data-theme', this.theme);
+        },
+
+        toggleTheme() {
+            this.theme = (this.theme === 'dark') ? 'light' : 'dark';
+            localStorage.setItem('theme', this.theme);
+            this.applyTheme();
+        },
+
         configureMarked() {
             marked.setOptions({
                 highlight: function(code, lang) {
@@ -208,7 +223,7 @@ createApp({
                 } else {
                     console.error('Error:', error);
                     this.messages[botMsgIdx].isThinking = false;
-                    this.messages[botMsgIdx].text = `喵呜... 出了点问题：${error.message}`;
+                    this.messages[botMsgIdx].text = `出错了：${error.message}`;
                 }
             } finally {
                 this.isLoading = false;
@@ -243,7 +258,7 @@ createApp({
         },
         
         handleClearChat() {
-            if (confirm('确定要清空当前对话吗？喵？')) {
+            if (confirm('确定要清空当前对话吗？')) {
                 this.messages = [];
             }
         },
